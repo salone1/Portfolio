@@ -196,6 +196,16 @@ img { max-width: 100%; height: auto; display: block; }
 .work__img { box-shadow: 0px 4px 25px rgba(14, 36, 49, 0.15); border-radius: 0.5rem; overflow: hidden; }
 .work__img img { transition: 1s; }
 .work__img img:hover { transform: scale(1.1); }
+.work__personal-note {
+  max-width: 720px;
+  margin: 2.5rem auto 0;
+  padding: 1.5rem;
+  border: 1px solid rgba(14, 36, 49, 0.12);
+  border-radius: 0.75rem;
+  background: #f7f9fc;
+  text-align: center;
+}
+.work__personal-note p { margin-bottom: 1rem; }
 
 /* ===== CONTACT =====*/
 .contact__input {
