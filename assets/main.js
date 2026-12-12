@@ -27,30 +27,6 @@ function linkAction() {
 }
 navLink.forEach(n => n.addEventListener('click', linkAction));
 
-/* ===== SCROLL SECTIONS ACTIVE LINK (single-page use) =====
-   Note: On multi-page sites, this only applies to index.html sections.
-*/
-const sections = document.querySelectorAll('section[id]');
-const scrollActive = () => {
-  const scrollDown = window.scrollY;
-
-  sections.forEach(current => {
-    const sectionHeight = current.offsetHeight,
-          sectionTop = current.offsetTop - 58,
-          sectionId = current.getAttribute('id'),
-          sectionsClass = document.querySelector('.nav__menu a[href$="#' + sectionId + '"]');
-
-    if (sectionsClass) {
-      if (scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight) {
-        sectionsClass.classList.add('active-link');
-      } else {
-        sectionsClass.classList.remove('active-link');
-      }
-    }
-  });
-};
-window.addEventListener('scroll', scrollActive);
-
 /* ===== SCROLL REVEAL ANIMATION ===== */
 if (typeof window.ScrollReveal === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const sr = window.ScrollReveal({
@@ -65,3 +41,6 @@ if (typeof window.ScrollReveal === 'function' && !window.matchMedia('(prefers-re
   sr.reveal('.home__social-icon', { interval: 200 });
   sr.reveal('.skills__data, .work__img, .contact__input', { interval: 200 });
 }
+
+const printResume = document.getElementById('print-resume');
+if (printResume) printResume.addEventListener('click', () => window.print());

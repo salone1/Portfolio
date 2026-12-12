@@ -18,7 +18,7 @@
           <li class="nav__item"><a href="about.html" class="nav__link">About</a></li>
           <li class="nav__item"><a href="skills.html" class="nav__link">Skills</a></li>
           <li class="nav__item"><a href="work.html" class="nav__link">Projects</a></li>
-          <li class="nav__item"><a href="resume.html" class="nav__link active-link">Resume</a></li>
+          <li class="nav__item"><a href="resume.html" class="nav__link active-link" aria-current="page">Resume</a></li>
           <li class="nav__item"><a href="contact.html" class="nav__link">Contact</a></li>
           <li class="nav__item"><a href="for-you.html" class="nav__link">For You</a></li>
         </ul>
@@ -30,7 +30,7 @@
   <!-- Resume -->
   <main class="l-main">
     <section class="section">
-      <h2 class="section-title">Resume</h2>
+      <h1 class="section-title">Resume</h1>
       <div class="bd-grid">
         
         <!-- Inline Resume Content -->
@@ -62,10 +62,9 @@
           <strong>Long-term:</strong> Establish a reputation for resilient, scalable, and beautifully designed products with zero compromise on security or usability.</p>
         </div>
 
-        <!-- Download button -->
-        <p style="margin-top:20px; text-align:center;">Want a copy? Download below:</p>
-        <div style="text-align:center;">
-          <a href="https://drive.google.com/file/d/1TRxkNHU4NZapU4CDNTRzTE2T390Mt2h3/view?usp=drivesdk" class="button">📥 Download Resume (PDF)</a>
+        <div class="resume__actions">
+          <p>Want a copy? Print this page or save it as a PDF.</p>
+          <button id="print-resume" class="button resume__print" type="button">Print / Save as PDF</button>
         </div>
       </div>
     </section>
@@ -75,8 +74,8 @@
   <footer class="footer">
     <p class="footer__title">S.A.</p>
     <div class="footer__social">
-      <a href="https://www.linkedin.com/in/salis-lone-62b327370" class="footer__icon"><i class="bx bxl-linkedin"></i></a>
-      <a href="https://github.com/salone1" class="footer__icon"><i class="bx bxl-github"></i></a>
+      <a href="https://www.linkedin.com/in/salis-lone-62b327370" class="footer__icon" aria-label="LinkedIn profile"><i class="bx bxl-linkedin" aria-hidden="true"></i></a>
+      <a href="https://github.com/salone1" class="footer__icon" aria-label="GitHub profile"><i class="bx bxl-github" aria-hidden="true"></i></a>
     </div>
     <p class="footer__copy">&#169; S.A. All rights reserved</p>
   </footer>
