@@ -31,3 +31,16 @@ if (compliment && complimentButton) {
     compliment.textContent = compliments[complimentIndex];
   });
 }
+
+const heart = document.querySelector('.heart-core');
+if (heart && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  heart.classList.add('is-pending');
+  const heartObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      heart.classList.add('is-visible');
+      heartObserver.unobserve(heart);
+    }
+  }, { threshold: 0.5 });
+
+  heartObserver.observe(heart);
+}
