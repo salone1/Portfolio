@@ -197,15 +197,21 @@ img { max-width: 100%; height: auto; display: block; }
 .work__img img { transition: 1s; }
 .work__img img:hover { transform: scale(1.1); }
 .work__personal-note {
-  max-width: 720px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  width: min(900px, calc(100% - 2rem));
+  max-width: 900px;
   margin: 2.5rem auto 0;
-  padding: 1.5rem;
+  padding: 1.5rem 2rem;
   border: 1px solid rgba(14, 36, 49, 0.12);
   border-radius: 0.75rem;
   background: #f7f9fc;
-  text-align: center;
 }
-.work__personal-note p { margin-bottom: 1rem; }
+.work__personal-note p { flex: 1 1 270px; margin: 0; }
+.work__personal-note .button { flex: 0 1 auto; margin: 0; }
 
 /* ===== CONTACT =====*/
 .contact__input {
@@ -298,4 +304,8 @@ img { max-width: 100%; height: auto; display: block; }
   .bd-grid { margin-left: auto; margin-right: auto; }
   .home { padding: 10rem 0 2rem; }
   .home__img { width: 450px; }
+}
+@media screen and (max-width: 640px) {
+  .work__personal-note { flex-direction: column; padding: 1.5rem 1rem; text-align: center; }
+  .work__personal-note p { flex-basis: auto; }
 }
