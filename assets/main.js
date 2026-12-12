@@ -5,7 +5,10 @@ const showMenu = (toggleId, navId) => {
 
   if (toggle && nav) {
     toggle.addEventListener('click', () => {
-      nav.classList.toggle('show');
+      const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+      nav.classList.toggle('show', !isExpanded);
+      toggle.setAttribute('aria-expanded', String(!isExpanded));
+      toggle.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
     });
   }
 };
@@ -15,7 +18,12 @@ showMenu('nav-toggle', 'nav-menu');
 const navLink = document.querySelectorAll('.nav__link');
 function linkAction() {
   const navMenu = document.getElementById('nav-menu');
-  navMenu.classList.remove('show');
+  const navToggle = document.getElementById('nav-toggle');
+  if (navMenu) navMenu.classList.remove('show');
+  if (navToggle) {
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Open navigation menu');
+  }
 }
 navLink.forEach(n => n.addEventListener('click', linkAction));
 
@@ -30,7 +38,7 @@ const scrollActive = () => {
     const sectionHeight = current.offsetHeight,
           sectionTop = current.offsetTop - 58,
           sectionId = current.getAttribute('id'),
-          sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']');
+          sectionsClass = document.querySelector('.nav__menu a[href$="#' + sectionId + '"]');
 
     if (sectionsClass) {
       if (scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight) {
@@ -44,15 +52,16 @@ const scrollActive = () => {
 window.addEventListener('scroll', scrollActive);
 
 /* ===== SCROLL REVEAL ANIMATION ===== */
-const sr = ScrollReveal({
-  origin: 'top',
-  distance: '60px',
-  duration: 2000,
-  delay: 200,
-  // reset: true
-});
+if (typeof window.ScrollReveal === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const sr = window.ScrollReveal({
+    origin: 'top',
+    distance: '60px',
+    duration: 2000,
+    delay: 200,
+  });
 
-sr.reveal('.home__data, .about__img, .skills__subtitle, .skills__text', {});
-sr.reveal('.home__img, .about__subtitle, .about__text, .skills__img', { delay: 400 });
-sr.reveal('.home__social-icon', { interval: 200 });
-sr.reveal('.skills__data, .work__img, .contact__input', { interval: 200 });
+  sr.reveal('.home__data, .about__img, .skills__subtitle, .skills__text');
+  sr.reveal('.home__img, .about__subtitle, .about__text, .skills__img', { delay: 400 });
+  sr.reveal('.home__social-icon', { interval: 200 });
+  sr.reveal('.skills__data, .work__img, .contact__input', { interval: 200 });
+}

@@ -88,7 +88,8 @@ img { max-width: 100%; height: auto; display: block; }
 @media screen and (max-width: 767px) {
   .nav__menu {
     position: fixed; top: var(--header-height); right: -100%;
-    width: 80%; height: 100%; padding: 2rem;
+    width: 80%; height: calc(100vh - var(--header-height)); padding: 2rem;
+    overflow-y: auto;
     background-color: var(--second-color);
     transition: 0.5s;
   }
@@ -101,7 +102,7 @@ img { max-width: 100%; height: auto; display: block; }
   left: 0; top: 2rem; background-color: var(--first-color);
 }
 .nav__logo { color: var(--second-color); }
-.nav__toggle { color: var(--second-color); font-size: 1.5rem; cursor: pointer; }
+.nav__toggle { color: var(--second-color); font-size: 1.5rem; cursor: pointer; border: 0; background: transparent; padding: 0; line-height: 1; }
 
 /* Active menu */
 .active-link::after {
@@ -243,6 +244,15 @@ img { max-width: 100%; height: auto; display: block; }
   .about__img img { width: 300px; }
   .skills__container { grid-template-columns: repeat(2, 1fr); column-gap: 2rem; align-items: center; text-align: initial; }
   .work__container { grid-template-columns: repeat(3, 1fr); column-gap: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 @media screen and (min-width: 992px) {
   .bd-grid { margin-left: auto; margin-right: auto; }
